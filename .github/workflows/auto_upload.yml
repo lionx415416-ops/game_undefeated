@@ -1,0 +1,20 @@
+name: 遊戲不敗 - 每日自動上傳
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - run: |
+        pip install selenium moviepy pydub
+        sudo apt-get update
+        sudo apt-get install -y chromium-browser ffmpeg
+    - run: echo "✅ 工作流已配置完成"
